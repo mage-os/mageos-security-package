@@ -29,7 +29,7 @@
         "magento/module-re-captcha-wishlist": "*",
         "magento/module-securitytxt": "*",
         "magento/module-two-factor-auth": "*",
-        "phpfui/recaptcha": "^2.0.0",
+        "phpfui/recaptcha": "^2.0.1",
         "magento/module-re-captcha-checkout-sales-rule": "*"
     }
 }
