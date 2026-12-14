@@ -7,7 +7,6 @@ declare(strict_types=1);
 
 namespace Magento\ReCaptchaContact\Model;
 
-use Magento\ContactGraphQl\Model\Resolver\ContactUs;
 use Magento\ReCaptchaUi\Model\IsCaptchaEnabledInterface;
 use Magento\ReCaptchaUi\Model\ValidationConfigResolverInterface;
 use Magento\ReCaptchaValidationApi\Api\Data\ValidationConfigInterface;
@@ -23,10 +22,12 @@ class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
      *
      * @param IsCaptchaEnabledInterface $isEnabled
      * @param ValidationConfigResolverInterface $configResolver
+     * @param string $contactUsResolverClass
      */
     public function __construct(
         private readonly IsCaptchaEnabledInterface $isEnabled,
-        private readonly ValidationConfigResolverInterface $configResolver
+        private readonly ValidationConfigResolverInterface $configResolver,
+        private readonly string $contactUsResolverClass
     ) {
     }
 
@@ -36,7 +37,7 @@ class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
     public function getConfigFor(EndpointInterface $endpoint): ?ValidationConfigInterface
     {
         if ($endpoint->getServiceMethod() === 'resolve'
-            && $endpoint->getServiceClass() === ContactUs::class
+            && $endpoint->getServiceClass() === $this->contactUsResolverClass
             && $this->isEnabled->isCaptchaEnabledFor(self::CAPTCHA_ID)
         ) {
             return $this->configResolver->get(self::CAPTCHA_ID);
