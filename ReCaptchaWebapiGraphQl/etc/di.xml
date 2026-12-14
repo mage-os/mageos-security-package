@@ -9,4 +9,10 @@
     <type name="Magento\Framework\GraphQl\Query\ResolverInterface">
         <plugin name="graphql_recaptcha_validation" type="Magento\ReCaptchaWebapiGraphQl\Plugin\GraphQlValidator" />
     </type>
+    <preference for="Magento\ReCaptchaVersion2Checkbox\Model\Config"
+                type="Magento\ReCaptchaWebapiGraphQl\Model\Adapter\Version2CheckboxConfig"/>
+    <preference for="Magento\ReCaptchaVersion2Invisible\Model\Config"
+                type="Magento\ReCaptchaWebapiGraphQl\Model\Adapter\Version2InvisibleConfig"/>
+    <preference for="Magento\ReCaptchaVersion3Invisible\Model\Config"
+                type="Magento\ReCaptchaWebapiGraphQl\Model\Adapter\Version3InvisibleConfig"/>
 </config>

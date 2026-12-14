@@ -13,6 +13,9 @@ use Magento\ReCaptchaVersion2Checkbox\Model\Config as CheckboxConfig;
 use Magento\ReCaptchaVersion2Invisible\Model\Config as InvisibleConfig;
 use Magento\ReCaptchaVersion3Invisible\Model\Config as V3Config;
 use Magento\ReCaptchaWebapiGraphQl\Model\Adapter\ReCaptchaConfigInterface;
+use Magento\ReCaptchaWebapiGraphQl\Model\Adapter\Version2CheckboxConfig;
+use Magento\ReCaptchaWebapiGraphQl\Model\Adapter\Version2InvisibleConfig;
+use Magento\ReCaptchaWebapiGraphQl\Model\Adapter\Version3InvisibleConfig;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -35,6 +38,24 @@ class ReCaptchaConfigInterfaceTest extends TestCase
             'v2 checkbox' => [CheckboxConfig::class],
             'v2 invisible' => [InvisibleConfig::class],
             'v3 invisible' => [V3Config::class],
+        ];
+    }
+
+    #[DataProvider('adapterClasses')]
+    public function testAdapterKeepsCoreConfigUnderLegacyContract(string $adapterClass, string $configClass): void
+    {
+        $adapter = (new ReflectionClass($adapterClass))->newInstanceWithoutConstructor();
+
+        self::assertInstanceOf($configClass, $adapter);
+        self::assertInstanceOf(ReCaptchaConfigInterface::class, $adapter);
+    }
+
+    public static function adapterClasses(): array
+    {
+        return [
+            'v2 checkbox' => [Version2CheckboxConfig::class, CheckboxConfig::class],
+            'v2 invisible' => [Version2InvisibleConfig::class, InvisibleConfig::class],
+            'v3 invisible' => [Version3InvisibleConfig::class, V3Config::class],
         ];
     }
 
