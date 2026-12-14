@@ -15,10 +15,6 @@ use Magento\ReCaptchaWebapiApi\Api\WebapiValidationConfigProviderInterface;
 
 class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
 {
-    //phpcs:disable Magento2.PHP.LiteralNamespaces
-    private const CONTACT_US_RESOLVER = 'Magento\ContactGraphQl\Model\Resolver\ContactUs';
-    //phpcs:enable Magento2.PHP.LiteralNamespaces
-
     private const CAPTCHA_ID = 'contact';
 
     /**
@@ -26,10 +22,12 @@ class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
      *
      * @param IsCaptchaEnabledInterface $isEnabled
      * @param ValidationConfigResolverInterface $configResolver
+     * @param string $contactUsResolverClass
      */
     public function __construct(
         private readonly IsCaptchaEnabledInterface $isEnabled,
-        private readonly ValidationConfigResolverInterface $configResolver
+        private readonly ValidationConfigResolverInterface $configResolver,
+        private readonly string $contactUsResolverClass
     ) {
     }
 
@@ -39,7 +37,7 @@ class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
     public function getConfigFor(EndpointInterface $endpoint): ?ValidationConfigInterface
     {
         if ($endpoint->getServiceMethod() === 'resolve'
-            && $endpoint->getServiceClass() === self::CONTACT_US_RESOLVER
+            && $endpoint->getServiceClass() === $this->contactUsResolverClass
             && $this->isEnabled->isCaptchaEnabledFor(self::CAPTCHA_ID)
         ) {
             return $this->configResolver->get(self::CAPTCHA_ID);

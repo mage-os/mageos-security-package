@@ -14,4 +14,9 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\ReCaptchaContact\Model\WebapiConfigProvider">
+        <arguments>
+            <argument name="contactUsResolverClass" xsi:type="string">Magento\ContactGraphQl\Model\Resolver\ContactUs</argument>
+        </arguments>
+    </type>
 </config>
