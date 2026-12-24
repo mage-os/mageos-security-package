@@ -29,6 +29,7 @@
                 <item name="PRODUCT_REVIEW" xsi:type="string">product_review</item>
                 <item name="SENDFRIEND" xsi:type="string">sendfriend</item>
                 <item name="BRAINTREE" xsi:type="string">braintree</item>
+                <item name="RESEND_CONFIRMATION_EMAIL" xsi:type="string">resend_confirmation_email</item>
             </argument>
         </arguments>
     </type>
