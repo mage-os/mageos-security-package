@@ -13,6 +13,12 @@ use Magento\ReCaptchaValidationApi\Api\Data\ValidationConfigInterface;
 use Magento\ReCaptchaWebapiApi\Api\Data\EndpointInterface;
 use Magento\ReCaptchaWebapiApi\Api\WebapiValidationConfigProviderInterface;
 
+/**
+ * Provide Contact Us related endpoint configuration.
+ *
+ * The $contactUsResolverClass argument must equal the class name of the contactUs GraphQL resolver.
+ * Any other value, including an empty string, turns the reCAPTCHA check off for that mutation.
+ */
 class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
 {
     private const CAPTCHA_ID = 'contact';
