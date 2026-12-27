@@ -14,4 +14,9 @@
             <argument name="requestMethod" xsi:type="object">ReCaptcha\RequestMethod\CurlPost</argument>
         </arguments>
     </type>
+    <type name="ReCaptcha\RequestMethod\CurlPost">
+        <arguments>
+            <argument name="curl" xsi:type="object">Magento\ReCaptchaValidation\Model\RequestMethod\Curl</argument>
+        </arguments>
+    </type>
 </config>
