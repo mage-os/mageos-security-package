@@ -14,4 +14,9 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\ReCaptchaResendConfirmationEmail\Model\WebapiConfigProvider">
+        <arguments>
+            <argument name="resendConfirmationEmailResolverClass" xsi:type="string">Magento\CustomerGraphQl\Model\Resolver\ResendConfirmationEmail</argument>
+        </arguments>
+    </type>
 </config>

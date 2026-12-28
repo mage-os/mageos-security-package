@@ -13,10 +13,12 @@ use Magento\ReCaptchaUi\Model\ValidationConfigResolverInterface;
 use Magento\ReCaptchaValidationApi\Api\Data\ValidationConfigInterface;
 use Magento\ReCaptchaWebapiApi\Api\Data\EndpointInterface;
 use Magento\ReCaptchaWebapiApi\Api\WebapiValidationConfigProviderInterface;
-use Magento\CustomerGraphQl\Model\Resolver\ResendConfirmationEmail;
 
 /**
  * Provide ResendConfirmationEmail related endpoint configuration.
+ *
+ * The $resendConfirmationEmailResolverClass argument must equal the class name of the resendConfirmationEmail GraphQL
+ * resolver. Any other value, including an empty string, turns the reCAPTCHA check off for that mutation.
  */
 class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
 {
@@ -28,10 +30,12 @@ class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
     /**
      * @param IsCaptchaEnabledInterface $isEnabled
      * @param ValidationConfigResolverInterface $configResolver
+     * @param string $resendConfirmationEmailResolverClass
      */
     public function __construct(
         private readonly IsCaptchaEnabledInterface $isEnabled,
-        private readonly ValidationConfigResolverInterface $configResolver
+        private readonly ValidationConfigResolverInterface $configResolver,
+        private readonly string $resendConfirmationEmailResolverClass
     ) {
     }
 
@@ -41,7 +45,7 @@ class WebapiConfigProvider implements WebapiValidationConfigProviderInterface
     public function getConfigFor(EndpointInterface $endpoint): ?ValidationConfigInterface
     {
         if ($endpoint->getServiceMethod() === 'resolve'
-            && $endpoint->getServiceClass() === ResendConfirmationEmail::class
+            && $endpoint->getServiceClass() === $this->resendConfirmationEmailResolverClass
         ) {
             if ($this->isEnabled->isCaptchaEnabledFor(self::CAPTCHA_ID)) {
                 return $this->configResolver->get(self::CAPTCHA_ID);
