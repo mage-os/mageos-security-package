@@ -11,12 +11,13 @@
     <preference for="Magento\ReCaptchaValidationApi\Api\ValidatorInterface" type="Magento\ReCaptchaValidation\Model\Validator"/>
     <type name="Magento\ReCaptchaValidation\Model\ReCaptcha">
         <arguments>
-            <argument name="requestMethod" xsi:type="object">ReCaptcha\RequestMethod\CurlPost</argument>
+            <argument name="requestMethod" xsi:type="object">Magento\ReCaptchaValidation\Model\RequestMethod\CurlPost</argument>
         </arguments>
     </type>
-    <type name="ReCaptcha\RequestMethod\CurlPost">
+    <virtualType name="Magento\ReCaptchaValidation\Model\RequestMethod\CurlPost"
+                 type="ReCaptcha\RequestMethod\CurlPost">
         <arguments>
             <argument name="curl" xsi:type="object">Magento\ReCaptchaValidation\Model\RequestMethod\Curl</argument>
         </arguments>
-    </type>
+    </virtualType>
 </config>
