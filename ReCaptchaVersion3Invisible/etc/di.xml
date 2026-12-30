@@ -88,6 +88,8 @@
         <arguments>
             <argument name="formTypes" xsi:type="array">
                 <item name="place_order" xsi:type="string">place_order</item>
+                <item name="coupon_code" xsi:type="string">coupon_code</item>
+                <item name="paypal_payflowpro" xsi:type="string">paypal_payflowpro</item>
                 <item name="contact" xsi:type="string">contact</item>
                 <item name="customer_forgot_password" xsi:type="string">customer_forgot_password</item>
                 <item name="customer_edit" xsi:type="string">customer_edit</item>

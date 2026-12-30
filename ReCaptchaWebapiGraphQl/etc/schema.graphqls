@@ -12,6 +12,8 @@ type Query {
 
 enum ReCaptchaFormEnum {
     PLACE_ORDER
+    COUPON_CODE
+    PAYPAL_PAYFLOWPRO
     CONTACT
     CUSTOMER_LOGIN
     CUSTOMER_FORGOT_PASSWORD
