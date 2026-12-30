@@ -97,6 +97,7 @@
                 <item name="product_review" xsi:type="string">product_review</item>
                 <item name="sendfriend" xsi:type="string">sendfriend</item>
                 <item name="braintree" xsi:type="string">braintree</item>
+                <item name="resend_confirmation_email" xsi:type="string">resend_confirmation_email</item>
             </argument>
         </arguments>
     </type>
